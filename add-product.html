@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   <link rel="stylesheet" href="/css/add-product.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h2>➕ เพิ่มสินค้า (Admin)</h2>
+
+  <div class="form-card">
+    <input id="name" placeholder="ชื่อสินค้า">
+    <input id="category" placeholder="หมวดหมู่">
+    <textarea id="description" placeholder="รายละเอียด"></textarea>
+    <input id="image" placeholder="ลิงก์รูปภาพ">
+    <input id="price" type="number" placeholder="ราคา">
+    <input id="stock" type="number" placeholder="จำนวน">
+
+    <button id="addBtn" class="btn-primary">เพิ่มสินค้า</button>
+  </div>
+
+  <div class="back">
+    <a href="/admin-panel.html" class="btn-back">← กลับหน้า Admin</a>
+  </div>
+
+</div>
+
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAWcW063OUrOy2i-y3vs1AU35zo22vGmFI",
+  authDomain: "mywebsiteproject-c2588.firebaseapp.com",
+  projectId: "mywebsiteproject-c2588",
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+async function addProduct() {
+  const name = document.getElementById("name").value;
+  const category = document.getElementById("category").value;
+  const description = document.getElementById("description").value;
+  const image = document.getElementById("image").value;
+  const price = Number(document.getElementById("price").value);
+  const stock = Number(document.getElementById("stock").value);
+
+  if (!name || !price || !stock) {
+    alert("กรุณากรอกข้อมูลให้ครบ");
+    return;
+  }
+
+  try {
+    await addDoc(collection(db, "products"), {
+      name: name,
+      name_lower: name.toLowerCase(),
+      category: category,
+      description: description,
+      image: image,
+      price: price,
+      stock: stock,
+      createdAt: new Date()
+    });
+
+    alert("เพิ่มสินค้าเรียบร้อย");
+  } catch (error) {
+    console.error("Error:", error);
+    alert("เกิดข้อผิดพลาด");
+  }
+}
+document.getElementById("addBtn").addEventListener("click", addProduct);
+</script>
+</body>
+</html>

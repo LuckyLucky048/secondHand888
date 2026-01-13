@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>รายละเอียดคำสั่งซื้อ</title>
+<link rel="stylesheet" href="/css/order-detail.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h2>รายละเอียดคำสั่งซื้อ</h2>
+
+  <div class="card">
+    <div class="info-grid">
+      <b>ผู้รับ</b><span id="receiver"></span>
+      <b>ที่อยู่</b><span id="address"></span>
+      <b>อีเมล</b><span id="email"></span>
+      <b>สถานะ</b>
+      <span id="status" class="status pending"></span>
+    </div>
+  </div>
+
+  <h3>รายการสินค้า</h3>
+
+  <div class="card">
+    <ul id="items" class="product-list"></ul>
+  </div>
+
+  <a href="order-history.html" class="btn-back">← กลับไปหน้าประวัติ</a>
+
+</div>
+
+<script type="module" src="/js/order-detail.js"></script>
+</body>
+</html>

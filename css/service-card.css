@@ -1,0 +1,78 @@
+/* ===== Service Section ===== */
+.service-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 25px 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  height: 100%;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+}
+
+.service-icon {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.service-card h6 {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.service-card p {
+  margin: 0;
+  font-size: 14px;
+  color: #666;
+}
+
+/* ===== Footer ===== */
+.footer {
+  background: #2f2f2f;
+  color: #ddd;
+  padding: 40px 0 20px;
+  font-size: 14px;
+}
+
+.footer h5 {
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.footer-text {
+  color: #bbb;
+  line-height: 1.7;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  color: #bbb;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.footer hr {
+  border-color: rgba(255,255,255,0.1);
+  margin: 20px 0;
+}
+
+.footer-bottom {
+  color: #aaa;
+  font-size: 13px;
+}

@@ -1,0 +1,89 @@
+* {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    /*Navbar*/
+    nav {
+        background-color: #808080;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        padding: 15px 40px;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        gap: 25px;
+    }
+
+    nav ul li a {
+        text-decoration: none;
+        color: white;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+        color: black;
+    }
+
+    /*เนื้อหา*/
+    body {
+        background-image: url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f");
+        background-size: cover;
+        background-position: center;
+        min-height: 100vh;
+    }
+
+    .content {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 80px 20px;
+    }
+
+    .feedback-box {
+        background: rgba(255,255,255,0.6);
+        backdrop-filter: blur;
+        width: 500px;
+        padding: 25px;
+        border-radius: 10px;
+    }
+
+    .feedback-box h2 {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    textarea {
+        width: 100%;
+        height: 150px;
+        padding: 10px;
+        resize: none;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+
+
+    .btn-group {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 15px;
+    }
+
+    .btn-group button {
+        background-color: black;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-group button:hover {
+        color: gray;
+    }

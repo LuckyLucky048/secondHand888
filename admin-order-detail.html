@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Admin | รายละเอียดคำสั่งซื้อ</title>
+<link rel="stylesheet" href="/css/admin-order-detail.css">
+</head>
+<body>
+
+<div class="container">
+
+  <h2>📄 รายละเอียดคำสั่งซื้อ</h2>
+
+  <div class="card" id="orderDetail">
+    <!-- data from JS -->
+  </div>
+
+  <div class="card">
+    <h3>📦 อัปเดตการจัดส่ง</h3>
+
+    <label>เลขพัสดุ</label>
+    <input type="text" id="trackingInput" placeholder="เช่น TH123456789">
+
+    <label>สถานะ</label>
+    <select id="statusSelect">
+      <option value="pending">รอจัดส่ง</option>
+      <option value="shipped">จัดส่งแล้ว</option>
+    </select>
+
+    <button id="saveBtn">💾 บันทึก</button>
+  </div>
+
+  <div class="actions">
+  <button id="deleteOrderBtn" class="btn-danger">
+    🗑 ลบคำสั่งซื้อ
+  </button>
+
+  <a href="admin-orders.html" class="btn-back">
+    ← กลับหน้ารายการ Order
+  </a>
+</div>
+
+</div>
+
+<script type="module" src="/js/admin-order-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Checkout</title>
+<link rel="stylesheet" href="/css/checkout.css">
+</head>
+
+<body>
+
+<div class="back-button-container">
+        <a href="mainState.html" class="back-button">⬅ เลือกสินค้า</a>
+    </div>   
+
+<div class="checkout-container">
+    <h2>ข้อมูลผู้สั่งซื้อ</h2>
+
+    <div class="form-group">
+        <label>ชื่อผู้รับ <span class="hint">ชื่อ-สกุล</span></label>
+        <input id="name" placeholder="กรอกชื่อเต็ม">
+    </div>
+
+    <div class="form-group">
+        <label>เบอร์โทรศัพท์</label>
+        <input id="phone" placeholder="0812345678">
+    </div>
+
+    <div class="form-group">
+        <label>อีเมล <span class="hint">email...</span></label>
+        <input id="email" placeholder="example@email.com">
+    </div>
+
+    <div class="form-group">
+        <label>ที่อยู่ <span class="hint">บ้านเลขที่/ซอย/ถนน/แขวง/ตำบล/เขต/อำเภอ/จังหวัด/รหัสไปรษณีย์</span></label>
+        <textarea id="address" placeholder="กรอกที่อยู่"></textarea>
+    </div>
+
+    <button onclick="payNow()">💰 จ่ายเงิน</button>
+</div>
+
+<!-- QR Popup -->
+<div id="qrPopup" class="qr-popup">
+    <div class="qr-popup-box">
+        <h3>สแกนเพื่อชำระเงิน</h3>
+        <img src="https://promptpay.io/0934977584.png"><br><br>
+        <button onclick="confirmPayment()">✅ ชำระเงินแล้ว</button>
+    </div>
+</div>
+
+<!-- Notification Popup -->
+<div id="popup" class="popup-overlay">
+    <div class="popup-box">
+        <div id="popup-icon">✅</div>
+        <h3 id="popup-title">แจ้งเตือน</h3>
+        <p id="popup-message">ข้อความ</p>
+        <button onclick="closePopup()">ตกลง</button>
+    </div>
+</div>
+
+<script type="module" src="/js/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>firebase-authentication</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="/css/SignAuth.css">
+</head>
+<body>
+    <div class="container my-3">
+        <div id="form-area">
+            <h2>สร้างบัญชีผู้ใช้</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" placeholder="ป้อนอีเมลของคุณ" name="email" class="form-control">                
+                    </div>
+                    <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" placeholder="ป้อนรหัสผ่านของคุณ" name="password" class="form-control">                
+                    </div>
+                    <div class="form-group my-3">
+                        <button type="submit" class="btn btn-primary">ลงทะเบี่ยน</button>
+                    </div>
+                </form>
+                <hr>
+                <h2>เข้าสู่ระบบ</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" placeholder="ป้อนอีเมลของคุณ" name="email" class="form-control">                
+                    </div>
+                    <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" placeholder="ป้อนรหัสผ่านของคุณ" name="password" class="form-control">                
+                    </div>
+                    <div class="form-group my-3">
+                        <button type="submit" class="btn btn-success">เข้าสู่ระบบ</button>
+                    </div>
+                </form>
+            </div>
+            <div id="profile">
+                <h3 id="welcome">สวัสดีผู้เข้าใช้ระบบ</h3>
+                <button id="logout" class="btn btn-danger mb-3">ออกจากระบบ</button>
+                <button id="goHome" class="btn btn-primary">เยี่ยมชมหน้าหลัก</button>
+                </div>
+        </div>
+        <script src="/js/authentication.js" type="module">
+            </script>
+</body>
+</html>

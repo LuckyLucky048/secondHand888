@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/product-detail.css">
+</head>
+<body>
+    <div class="back-button-container">
+        <a href="index.html" class="back-button">⬅ เลือกสินค้า</a>
+    </div>
+
+    <div class="product-container">
+        <!-- ฝั่งซ้าย : รูป -->
+        <div class="product-image">
+            <img id="image">
+        </div>
+
+        <!-- ฝั่งขวา : รายละเอียด -->
+        <div class="product-info">
+            <h1 id="name"></h1>
+            <h2 id="price"></h2>
+            <p id="description"></p>
+            <button onclick="goCheckout()">💸 ชำระเงิน</button>
+        </div>
+    </div>
+
+<script src="/js/product-detail.js" type="module"></script>
+<script>
+function goCheckout() {
+    const params = new URLSearchParams(window.location.search);
+    const productId = params.get("id");
+    window.location.href = `checkout.html?id=${productId}`;
+}
+</script>
+</body>
+</html>

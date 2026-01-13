@@ -1,0 +1,130 @@
+/* ===== Base ===== */
+body {
+  font-family: 'Segoe UI', 'Prompt', sans-serif;
+  background: linear-gradient(135deg, #f5f7fa, #eaeef3);
+  margin: 0;
+  padding: 40px;
+  color: #333;
+}
+
+h2 {
+  margin-bottom: 24px;
+  color: #222;
+  text-align: center;
+}
+
+/* ===== Layout ===== */
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* ===== Card ===== */
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 0;
+  margin-bottom: 30px;
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.06),
+    0 2px 6px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+/* ===== Table ===== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background: #1f2937;
+}
+
+th {
+  padding: 16px;
+  color: #fff;
+  font-weight: 500;
+  font-size: 15px;
+}
+
+td {
+  padding: 16px;
+  text-align: center;
+  font-size: 14px;
+}
+
+tbody tr {
+  border-bottom: 1px solid #eee;
+}
+
+tbody tr:hover {
+  background: #f9fafb;
+}
+
+/* ===== Status ===== */
+.status {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status.pending {
+  background: #fff7e6;
+  color: #d97706;
+}
+
+.status.shipped {
+  background: #e6fffa;
+  color: #08979c;
+}
+
+/* ===== Buttons ===== */
+.btn-detail {
+  padding: 8px 16px;
+  background: #2563eb;
+  color: #fff;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 13px;
+  transition: 0.25s;
+}
+
+.btn-detail:hover {
+  background: #1e40af;
+}
+
+.actions {
+  text-align: center;
+}
+
+.btn-back {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 10px 24px;
+  background: #6b7280;
+  color: #fff;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.25s;
+}
+
+.btn-back:hover {
+  background: #374151;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  body {
+    padding: 20px;
+  }
+
+  th, td {
+    padding: 12px 8px;
+    font-size: 13px;
+  }
+}
+

@@ -1,0 +1,77 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+import { getFirestore, doc, getDoc } 
+from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+// 🔥 Firebase Config
+const firebaseConfig = {
+  apiKey: "AIzaSyAWcW063OUrOy2i-y3vs1AU35zo22vGmFI",
+  authDomain: "mywebsiteproject-c2588.firebaseapp.com",
+  projectId: "mywebsiteproject-c2588"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// DOM
+const usernameDisplay = document.getElementById("usernameDisplay");
+const loginPopup = document.getElementById("loginPopup");
+const orderBtn = document.getElementById("orderHistoryBtn");
+const adminBtn = document.getElementById("adminBtn");
+
+let currentUser = null;
+
+// 🔐 ตรวจสอบสถานะ login + role
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    currentUser = user;
+    usernameDisplay.textContent = `ผู้ใช้: ${user.email}`;
+
+    // แสดงปุ่มประวัติการสั่งซื้อ
+    if (orderBtn) orderBtn.classList.remove("hidden");
+
+    // 🔍 ตรวจ role admin
+    const userSnap = await getDoc(doc(db, "users", user.uid));
+    if (userSnap.exists() && userSnap.data().role === "admin") {
+      if (adminBtn) adminBtn.classList.remove("hidden");
+    } else {
+      if (adminBtn) adminBtn.classList.add("hidden");
+    }
+
+  } else {
+    currentUser = null;
+    usernameDisplay.textContent = "ผู้ใช้: Guest";
+
+    if (orderBtn) orderBtn.classList.add("hidden");
+    if (adminBtn) adminBtn.classList.add("hidden");
+  }
+});
+
+// 🚫 ป้องกันหน้า protected
+function protectedLink(e) {
+  if (!currentUser) {
+    e.preventDefault();
+    loginPopup.classList.remove("hidden");
+  }
+}
+
+// ผูกลิงก์ที่ต้อง login
+document.querySelectorAll('.nav-left a').forEach(link => {
+  const href = link.getAttribute('href');
+  if (href === 'mainState.html' || href === 'CommentPage.html') {
+    link.addEventListener('click', protectedLink);
+  }
+});
+
+// popup
+document.addEventListener("DOMContentLoaded", () => {
+  document.getElementById('btnGoAuth')?.addEventListener('click', () => {
+    window.location.href = "authentication.html";
+  });
+
+  document.getElementById('btnClosePopup')?.addEventListener('click', () => {
+    loginPopup.classList.add("hidden");
+  });
+});

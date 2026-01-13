@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ชำระเงินสำเร็จ</title>
+<link rel="stylesheet" href="/css/success.css">
+</head>
+<body>
+
+<!-- Overlay Popup -->
+<div id="successPopup" class="popup-overlay">
+    <div class="popup-box">
+        <div class="popup-icon">✅</div>
+        <h2>ชำระเงินสำเร็จ!</h2>
+        <p>ขอบคุณสำหรับการสั่งซื้อของคุณ</p>
+        <button id="continueShopping">🛒 Shopping ต่อ</button>
+    </div>
+</div>
+
+<script>
+    // แสดง popup ทันทีเมื่อโหลดหน้า
+    window.onload = function() {
+        document.getElementById('successPopup').style.display = 'flex';
+    }
+
+    // กดปุ่ม Shopping ต่อ กลับไปหน้าหลัก
+    document.getElementById('continueShopping').onclick = function() {
+        window.location.href = 'mainState.html';
+    }
+</script>
+
+</body>
+</html>

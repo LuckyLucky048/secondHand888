@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ประเภทสินค้า</title>
+
+    <link rel="stylesheet" href="/css/navbar.css">
+    <link rel="stylesheet" href="/css/product.css">
+</head>
+
+<body>
+    <div class="navbar">
+        <div class="nav-left">
+            <a href="index.html" class="back-button">
+            <img src="/images/home.png" alt="กลับหน้าหลัก" class="home-icon">
+        </a>
+        </div>
+        <div class="nav-right">
+            <input type="text" id="searchInput" placeholder="ค้นหาสินค้า..." onkeyup="searchProduct()">
+        </div>
+    </div>
+    <h1>🛒 สินค้าทั้งหมด</h1>
+    <hr>
+
+
+<div id="productList" class="product-grid"></div>
+
+<script src="/js/product-list.js" type="module"></script>
+</body>
+
+</html>
