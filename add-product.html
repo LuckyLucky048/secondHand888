@@ -14,7 +14,20 @@
 
   <div class="form-card">
     <input id="name" placeholder="ชื่อสินค้า">
-    <input id="category" placeholder="หมวดหมู่">
+<div class="category-wrapper">
+  <input id="category" placeholder="หมวดหมู่ (พิมพ์เองก็ได้)">
+
+  <button type="button" id="toggleCategories" class="toggle-btn">
+    ▶
+  </button>
+
+  <div class="category-dropdown hidden" id="categoryDropdown">
+    <button type="button" data-cat="ของใช้ในบ้าน">ของใช้ในบ้าน</button>
+    <button type="button" data-cat="อุปกรณ์อิเล็กทรอนิกส์">อุปกรณ์อิเล็กทรอนิกส์</button>
+    <button type="button" data-cat="หนังสือ">หนังสือ</button>
+    <button type="button" data-cat="เสื้อผ้า">เสื้อผ้า</button>
+  </div>
+</div>
     <textarea id="description" placeholder="รายละเอียด"></textarea>
     <input id="image" placeholder="ลิงก์รูปภาพ">
     <input id="price" type="number" placeholder="ราคา">
@@ -35,9 +48,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebas
 import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAWcW063OUrOy2i-y3vs1AU35zo22vGmFI",
-  authDomain: "mywebsiteproject-c2588.firebaseapp.com",
-  projectId: "mywebsiteproject-c2588",
+  apiKey: "AIzaSyCbaXv73cFapKP3T8IgUV5L4y-iFi_LHNw",
+  authDomain: "my-website-project-dad5a.firebaseapp.com",
+  projectId: "my-website-project-dad5a",
 };
 
 const app = initializeApp(firebaseConfig);
@@ -74,6 +87,35 @@ async function addProduct() {
   }
 }
 document.getElementById("addBtn").addEventListener("click", addProduct);
+
+// ===== Category Dropdown =====
+const categoryInput = document.getElementById("category");
+const toggleBtn = document.getElementById("toggleCategories");
+const dropdown = document.getElementById("categoryDropdown");
+const catButtons = dropdown.querySelectorAll("button");
+
+toggleBtn.addEventListener("click", () => {
+  dropdown.classList.toggle("hidden");
+  toggleBtn.textContent = dropdown.classList.contains("hidden") ? "▶" : "▼";
+});
+
+catButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    categoryInput.value = btn.dataset.cat;
+    dropdown.classList.add("hidden");
+    toggleBtn.textContent = "▶";
+    categoryInput.focus();
+  });
+});
+
+// คลิกข้างนอกแล้วยุบ
+document.addEventListener("click", (e) => {
+  if (!document.querySelector(".category-wrapper").contains(e.target)) {
+    dropdown.classList.add("hidden");
+    toggleBtn.textContent = "▶";
+  }
+});
+
 </script>
 </body>
 </html>

@@ -3,12 +3,12 @@ import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10
 
 // 1. ตั้งค่า Firebase
 const firebaseConfig = {
-    apiKey: "AIzaSyAWcW063OUrOy2i-y3vs1AU35zo22vGmFI",
-    authDomain: "mywebsiteproject-c2588.firebaseapp.com",
-    projectId: "mywebsiteproject-c2588",
-    storageBucket: "mywebsiteproject-c2588.firebasestorage.app",
-    messagingSenderId: "300365281114",
-    appId: "1:300365281114:web:af9d47f888e5756a51a563"
+    apiKey: "AIzaSyCbaXv73cFapKP3T8IgUV5L4y-iFi_LHNw",
+    authDomain: "my-website-project-dad5a.firebaseapp.com",
+    projectId: "my-website-project-dad5a",
+    storageBucket: "my-website-project-dad5a.firebasestorage.app",
+    messagingSenderId: "754722372910",
+    appId: "1:754722372910:web:3b95c6447a311563388ebf",
 };
 
 const app = initializeApp(firebaseConfig);

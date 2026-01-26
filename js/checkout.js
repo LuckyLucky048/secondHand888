@@ -11,9 +11,9 @@ import { getAuth } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth
 
 /* Firebase */
 const firebaseConfig = {
-    apiKey: "AIzaSyAWcW063OUrOy2i-y3vs1AU35zo22vGmFI",
-    authDomain: "mywebsiteproject-c2588.firebaseapp.com",
-    projectId: "mywebsiteproject-c2588",
+    apiKey: "AIzaSyCbaXv73cFapKP3T8IgUV5L4y-iFi_LHNw",
+    authDomain: "my-website-project-dad5a.firebaseapp.com",
+    projectId: "my-website-project-dad5a",
 };
 
 const app = initializeApp(firebaseConfig);

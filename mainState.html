@@ -1,32 +1,96 @@
 <!DOCTYPE html>
 <html lang="th">
-
 <head>
-    <meta charset="UTF-8">
-    <title>ประเภทสินค้า</title>
+  <meta charset="UTF-8">
+  <title>ประเภทสินค้า</title>
 
-    <link rel="stylesheet" href="/css/navbar.css">
-    <link rel="stylesheet" href="/css/product.css">
+  <!-- Bootstrap 4 -->
+  <link rel="stylesheet" href="/css/bootstrap-4.4.1.css">
+
+  <!-- ของเดิม -->
+  <link rel="stylesheet" href="/css/navbar.css">
+  <link rel="stylesheet" href="/css/product.css">
+
+  <style>
+    .custom-navbar {
+  background-color: #888888 !important;
+}
+
+.custom-navbar .nav-link,
+.custom-navbar .navbar-brand {
+  color: #ffffff !important;
+}
+
+.custom-navbar .nav-link:hover {
+  color: #000000 !important;
+}
+
+.custom-navbar .navbar-toggler {
+  border-color: #ffffff;
+}
+
+.custom-navbar .navbar-toggler-icon {
+  filter: invert(1);
+}
+    /* เสริม responsive เฉพาะหน้านี้ */
+    h1 {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .search-input {
+      max-width: 250px;
+    }
+
+    @media (max-width: 768px) {
+      .search-input {
+        max-width: 100%;
+      }
+    }
+  </style>
 </head>
 
 <body>
-    <div class="navbar">
-        <div class="nav-left">
-            <a href="index.html" class="back-button">
-            <img src="/images/home.png" alt="กลับหน้าหลัก" class="home-icon">
-        </a>
-        </div>
-        <div class="nav-right">
-            <input type="text" id="searchInput" placeholder="ค้นหาสินค้า..." onkeyup="searchProduct()">
-        </div>
+
+<!-- ===== Navbar ===== -->
+<nav class="navbar navbar-expand-md navbar-dark custom-navbar shadow-sm">
+  <a href="index.html" class="navbar-brand d-flex align-items-center">
+    <img src="/images/home.png" alt="กลับหน้าหลัก" style="width:24px;height:24px;">
+  </a>
+
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNav">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" id="mainNav">
+    <div class="ml-auto w-100 d-flex flex-column flex-md-row align-items-md-center gap-2">
+      <input
+        type="text"
+        id="searchInput"
+        class="form-control search-input ml-md-auto"
+        placeholder="ค้นหาสินค้า..."
+        onkeyup="searchProduct()">
     </div>
-    <h1>🛒 สินค้าทั้งหมด</h1>
-    <hr>
+  </div>
+</nav>
 
+<!-- ===== Title ===== -->
+<div class="container">
+  <h1>🛒 สินค้าทั้งหมด</h1>
+  <hr>
 
-<div id="productList" class="product-grid"></div>
+  <!-- ===== Product Grid ===== -->
+  <div id="productList" class="row">
+    <!-- product cards จะถูก inject จาก product-list.js -->
+  </div>
+</div>
+
+<!-- ===== Scripts ===== -->
+<script src="js/jquery-3.4.1.min.js"></script>
+<script src="js/popper.min.js"></script>
+<script src="js/bootstrap-4.4.1.js"></script>
 
 <script src="/js/product-list.js" type="module"></script>
-</body>
 
+</body>
 </html>
